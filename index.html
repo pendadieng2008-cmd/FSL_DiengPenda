@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCTO — Dieng Penda · History in the Streets</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e0e12;--deep:#1c1c2e;--rose:#c0392b;--rose-soft:#e8d5d3;
+  --warm:#f9f5f0;--sand:#ede8e2;--text:#2a2a3a;--muted:#7a7a8c;
+  --white:#ffffff;--accent:#8b1a1a;--gold:#b5924c;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'DM Sans',sans-serif;background:var(--ink);}
+.deck{width:100vw;height:100vh;position:relative;}
+.slide{
+  position:absolute;inset:0;opacity:0;pointer-events:none;
+  transition:opacity .5s cubic-bezier(.4,0,.2,1),transform .5s cubic-bezier(.4,0,.2,1);
+  transform:translateY(20px) scale(.99);overflow:hidden;background:var(--white);
+}
+.slide.active{opacity:1;pointer-events:all;transform:translateY(0) scale(1);}
+.nav-btn{
+  position:fixed;top:50%;transform:translateY(-50%);z-index:9999;
+  background:transparent;border:none;cursor:pointer;width:52px;height:100px;
+  display:flex;align-items:center;justify-content:center;
+  color:transparent;font-size:20px;transition:all .3s;border-radius:8px;
+}
+.nav-btn:hover{background:rgba(14,14,18,.45);color:rgba(255,255,255,.75);backdrop-filter:blur(10px);}
+.nav-btn.left{left:6px;}.nav-btn.right{right:6px;}
+.slide-counter{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+  background:rgba(14,14,18,.7);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.6);
+  font-size:13px;font-weight:600;letter-spacing:.1em;
+  padding:6px 18px;border-radius:50px;z-index:9998;
+}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.lbl::before{content:'';width:18px;height:2px;background:var(--rose);border-radius:1px;flex-shrink:0;}
+.pill-d{display:inline-flex;align-items:center;padding:6px 16px;border-radius:50px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.18);}
+.pill-l{display:inline-flex;align-items:center;padding:6px 16px;border-radius:50px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--rose-soft);color:var(--accent);}
+.chip{background:var(--deep);color:#b0b0c4;padding:5px 14px;border-radius:50px;font-size:12px;font-weight:600;}
+@keyframes up{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.slide.active h1,.slide.active h2{animation:up .45s ease both;}
+.slide.active .a1{animation:up .42s .06s ease both;}
+.slide.active .a2{animation:up .42s .14s ease both;}
+.slide.active .a3{animation:up .42s .22s ease both;}
+.slide.active .a4{animation:up .42s .30s ease both;}
+.abs{position:absolute;inset:0;}
+.cover{width:100%;height:100%;object-fit:cover;}
+.center{display:flex;align-items:center;justify-content:center;}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- S1 COVER -->
+<div class="slide active" id="s1" style="background:var(--deep);">
+  <div class="abs" style="overflow:hidden;">
+    <img src="img/centrostorico.jpg" class="cover" style="opacity:.15;filter:saturate(.35);">
+    <div class="abs" style="background:linear-gradient(135deg,rgba(14,14,18,.96) 38%,rgba(28,28,46,.88) 100%);"></div>
+  </div>
+  <div class="abs" style="display:grid;grid-template-columns:1fr 1fr;">
+    <div style="padding:70px 68px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:46px;">
+        <img src="img/isrec.jpg" style="width:54px;height:54px;object-fit:contain;border-radius:10px;background:#fff;padding:4px;">
+        <span style="font-size:12px;font-weight:700;color:rgba(255,255,255,.38);letter-spacing:.1em;text-transform:uppercase;">ISREC · SIT · Biblioteca Gambalunga</span>
+      </div>
+      <span class="pill-d" style="align-self:flex-start;margin-bottom:22px;">✦ Work-Based Learning · A.Y. 2025/2026</span>
+      <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(56px,7vw,90px);font-weight:700;color:#fff;line-height:.92;letter-spacing:-.03em;margin-bottom:22px;">History<br><span style="color:var(--gold);">in the Streets</span></h1>
+      <p style="font-size:16px;color:rgba(255,255,255,.48);font-weight:300;line-height:1.75;max-width:400px;margin-bottom:40px;">Public history, GIS and StoryMaps: three weeks in Rimini between archives, digital maps and urban onomastics.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <span class="pill-d">Rimini · Via Gambalunga 27</span>
+        <span class="pill-d">02/02 – 21/02/2026</span>
+        <span class="pill-d">Public History · GIS</span>
+      </div>
+    </div>
+    <div class="center" style="position:relative;z-index:2;">
+      <div style="background:rgba(255,255,255,.06);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:40px 42px;min-width:290px;">
+        <div style="font-size:11px;color:rgba(255,255,255,.3);font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;">Student</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:#fff;margin-bottom:24px;">Dieng Penda</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.3);font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px;">Class</div>
+        <div style="font-size:17px;color:rgba(255,255,255,.82);font-weight:600;margin-bottom:20px;">4° G</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.3);font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px;">School</div>
+        <div style="font-size:14px;color:rgba(255,255,255,.7);font-weight:500;line-height:1.4;margin-bottom:20px;">ITTS «Belluzzi – Da Vinci»<br>Rimini</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.3);font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px;">Host Institutions</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.58);line-height:1.55;">ISREC RN · Biblioteca Gambalunga<br>Municipality of Rimini (SIT)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S2 THE PROJECT -->
+<div class="slide" id="s2" style="display:grid;grid-template-columns:1fr 1fr;">
+  <div style="padding:72px 62px;display:flex;flex-direction:column;justify-content:center;background:var(--warm);">
+    <div class="lbl a1">— The Project</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:54px;color:var(--ink);line-height:1.04;margin-bottom:18px;">«History<br>in the Streets»</h2>
+    <p style="font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:28px;max-width:420px;" class="a2">A <strong style="color:var(--text);">public history</strong> project transforming Rimini's street directory into an interactive journey. The goal: classify street dedications by historical category and map them in a public <strong style="color:var(--text);">digital StoryMap</strong> on the Municipality's SIT portal.</p>
+    <div style="display:flex;flex-direction:column;gap:12px;" class="a3">
+      <div style="display:flex;align-items:flex-start;gap:12px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--rose);margin-top:7px;flex-shrink:0;"></div><div style="font-size:14px;color:var(--text);line-height:1.55;">Classification of street names by historical category</div></div>
+      <div style="display:flex;align-items:flex-start;gap:12px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--rose);margin-top:7px;flex-shrink:0;"></div><div style="font-size:14px;color:var(--text);line-height:1.55;">Biographical and iconographic research on historical figures</div></div>
+      <div style="display:flex;align-items:flex-start;gap:12px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--rose);margin-top:7px;flex-shrink:0;"></div><div style="font-size:14px;color:var(--text);line-height:1.55;">Digital database with geolocation on ArcGIS Online</div></div>
+      <div style="display:flex;align-items:flex-start;gap:12px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--rose);margin-top:7px;flex-shrink:0;"></div><div style="font-size:14px;color:var(--text);line-height:1.55;">Summary video for the regional competition «Quante storie nella Storia»</div></div>
+    </div>
+  </div>
+  <div style="padding:72px 52px;display:flex;flex-direction:column;justify-content:center;background:var(--sand);">
+    <div class="lbl">— Institutions &amp; Supervisors</div>
+    <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:24px;">
+      <div style="background:#fff;border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:16px;" class="a1">
+        <img src="img/isrec.jpg" style="width:58px;height:58px;object-fit:contain;border-radius:8px;background:#f5f5f5;padding:4px;flex-shrink:0;">
+        <div>
+          <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:2px;">ISREC RN</div>
+          <div style="font-size:12px;color:var(--muted);">Coordination and historical research</div>
+          <div style="font-size:12px;color:var(--rose);font-weight:600;margin-top:2px;">Tutor: Alberto Gagliardo</div>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:16px;" class="a2">
+        <img src="img/biblio.jpg" style="width:58px;height:58px;object-fit:contain;border-radius:8px;background:#f5f5f5;padding:5px;flex-shrink:0;">
+        <div>
+          <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:2px;">Biblioteca Civica Gambalunga</div>
+          <div style="font-size:12px;color:var(--muted);">Archival and bibliographic research</div>
+          <div style="font-size:12px;color:var(--rose);font-weight:600;margin-top:2px;">Contact: Gianluca Calbucci</div>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:16px;" class="a3">
+        <div style="width:58px;height:58px;border-radius:8px;background:var(--rose-soft);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;">🗺️</div>
+        <div>
+          <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:2px;">Municipality of Rimini — SIT</div>
+          <div style="font-size:12px;color:var(--muted);">GIS data entry and StoryMaps</div>
+          <div style="font-size:12px;color:var(--rose);font-weight:600;margin-top:2px;">Contact: Alberto Vanni Lazzari</div>
+        </div>
+      </div>
+    </div>
+    <div style="background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.18);border-radius:12px;padding:16px 18px;font-size:13px;color:var(--accent);line-height:1.65;" class="a4">
+      📅 <strong>02/02/2026 – 21/02/2026</strong> · 90 hours total<br>📍 Via Gambalunga 27, Rimini (main location)
+    </div>
+  </div>
+</div>
+
+<!-- S3 DIGITAL TOOLS -->
+<div class="slide" id="s3" style="background:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 70px;">
+  <div class="lbl" style="margin-bottom:8px;">— Platforms &amp; Tools</div>
+  <h2 style="font-family:'Cormorant Garamond',serif;font-size:50px;color:var(--ink);text-align:center;margin-bottom:38px;">Digital Tools Used</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;width:100%;max-width:1060px;">
+    <div style="background:var(--warm);border:1px solid var(--sand);border-radius:20px;padding:26px 22px;display:flex;flex-direction:column;gap:14px;" class="a1">
+      <div style="width:56px;height:56px;border-radius:12px;background:rgba(192,57,43,.1);display:flex;align-items:center;justify-content:center;font-size:28px;">🗺️</div>
+      <div>
+        <div style="font-size:16px;font-weight:700;color:var(--ink);margin-bottom:6px;">ArcGIS Online<br><span style="color:var(--rose);font-size:13px;">+ Story Maps</span></div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.65;">ESRI platform to geolocate street names, trace road segments and publish the interactive StoryMap on the Municipality's portal.</div>
+      </div>
+    </div>
+    <div style="background:var(--warm);border:1px solid var(--sand);border-radius:20px;padding:26px 22px;display:flex;flex-direction:column;gap:14px;" class="a2">
+      <div style="width:56px;height:56px;border-radius:12px;background:rgba(52,168,83,.12);display:flex;align-items:center;justify-content:center;font-size:28px;">📊</div>
+      <div>
+        <div style="font-size:16px;font-weight:700;color:var(--ink);margin-bottom:6px;">Google Sheets</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.65;">Main database for data collection, organisation and filtering. In week 3, I created the statistical charts for the StoryMap's statistics section.</div>
+      </div>
+    </div>
+    <div style="background:var(--warm);border:1px solid var(--sand);border-radius:20px;padding:26px 22px;display:flex;flex-direction:column;gap:14px;" class="a3">
+      <div style="width:56px;height:56px;border-radius:12px;background:rgba(33,117,155,.12);display:flex;align-items:center;justify-content:center;font-size:28px;">🌐</div>
+      <div>
+        <div style="font-size:16px;font-weight:700;color:var(--ink);margin-bottom:6px;">WordPress</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.65;">CMS for the ISREC RN website. I edited and updated institutional web pages through the professional back-end interface.</div>
+      </div>
+    </div>
+    <div style="background:var(--warm);border:1px solid var(--sand);border-radius:20px;padding:20px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;" class="a4">
+      <img src="img/categoria.jpg" style="width:100%;height:158px;object-fit:contain;border-radius:10px;">
+      <div style="font-size:12px;font-weight:700;color:var(--ink);text-align:center;">Street names by category</div>
+      <div style="font-size:11px;color:var(--muted);text-align:center;line-height:1.5;">Personalities <strong>53.7%</strong> · Geography <strong>25.1%</strong><br>Local toponym <strong>9.6%</strong>…</div>
+    </div>
+  </div>
+</div>
+
+<!-- S4 WEEK 1 ACTIVITIES -->
+<div class="slide" id="s4" style="display:grid;grid-template-columns:300px 1fr;">
+  <div style="position:relative;overflow:hidden;">
+    <img src="img/isrec.jpg" class="abs cover" style="opacity:.28;filter:saturate(.25);">
+    <div class="abs" style="background:linear-gradient(to top,var(--deep) 32%,rgba(28,28,46,.82) 100%);"></div>
+    <div class="abs" style="top:-10px;left:10px;font-family:'Cormorant Garamond',serif;font-size:160px;font-weight:700;color:rgba(255,255,255,.03);line-height:1;pointer-events:none;">1</div>
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:44px 38px;z-index:2;">
+      <span class="pill-d" style="margin-bottom:16px;display:inline-flex;">Week 1</span>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:32px;color:#fff;line-height:1.1;margin-bottom:8px;">Project<br>Launch</h2>
+      <div style="font-size:12px;color:rgba(255,255,255,.3);margin-bottom:16px;">📅 2 – 8 February 2026</div>
+      <div style="background:rgba(181,146,76,.12);border-left:3px solid var(--gold);padding:12px 14px;border-radius:0 10px 10px 0;font-size:13px;color:rgba(255,255,255,.65);line-height:1.65;font-style:italic;">«Exciting to see how technology can breathe new life into local history.»</div>
+    </div>
+  </div>
+  <div style="padding:50px 56px;display:flex;flex-direction:column;justify-content:center;background:#fff;">
+    <div class="lbl" style="margin-bottom:22px;">— Activities</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;">
+      <div style="background:var(--warm);border-radius:14px;padding:18px;border:1px solid var(--sand);" class="a1">
+        <div style="font-size:24px;margin-bottom:10px;">🏛️</div>
+        <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:5px;">Introduction to the project</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6;">Overview of the collaboration between the three institutions. Introduction to historical research methodology and ArcGIS / StoryMaps software.</div>
+      </div>
+      <div style="background:var(--warm);border-radius:14px;padding:18px;border:1px solid var(--sand);" class="a2">
+        <div style="font-size:24px;margin-bottom:10px;">🗃️</div>
+        <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:5px;">Data entry</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6;">Digital database for the StoryMap. Research of biographies and iconographic material about historical personalities of the territory.</div>
+      </div>
+      <div style="background:var(--warm);border-radius:14px;padding:18px;border:1px solid var(--sand);" class="a3">
+        <div style="font-size:24px;margin-bottom:10px;">📚</div>
+        <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:5px;">Physical archives</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6;">Research in the archives of the Historical Institute and the Gambalunga Library. Consultation of historical texts and paper registers.</div>
+      </div>
+      <div style="background:rgba(192,57,43,.05);border-radius:14px;padding:18px;border:1px solid rgba(192,57,43,.14);" class="a4">
+        <div style="font-size:24px;margin-bottom:10px;">⚠️</div>
+        <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:5px;">Challenges</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6;">Difficulty finding photographic material for some figures (e.g. Silvio Cenci). Physical archive research is very time-consuming.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <span class="chip">ArcGIS Online</span><span class="chip">Google Sheets</span><span class="chip">Treccani</span><span class="chip">ANPI</span><span class="chip">Quirinale.it</span>
+    </div>
+  </div>
+</div>
+
+<!-- S5 WEEK 1 REFLECTION -->
+<div class="slide" id="s5" style="position:relative;overflow:hidden;background:var(--deep);">
+  <img src="img/centrostorico.jpg" class="abs cover" style="opacity:.22;filter:saturate(.2);">
+  <div class="abs" style="background:linear-gradient(135deg,rgba(28,28,46,.97) 40%,rgba(44,22,22,.92) 100%);"></div>
+  <div class="abs center">
+    <div style="max-width:760px;text-align:center;padding:60px 40px;">
+      <div class="lbl" style="justify-content:center;margin-bottom:22px;">— Personal Reflection · Week 1</div>
+      <div style="display:inline-block;background:rgba(181,146,76,.15);border:1px solid rgba(181,146,76,.3);border-radius:12px;padding:8px 18px;font-size:13px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:28px;">Keyword: DISCOVERY</div>
+      <blockquote style="font-family:'Cormorant Garamond',serif;font-size:clamp(24px,2.8vw,36px);color:#fff;line-height:1.5;font-style:italic;margin-bottom:36px;">«The experience is stimulating and I am enjoying it because it allows me to see how <em style="color:var(--gold);">technology (GIS)</em> can breathe new life into <em style="color:var(--gold);">local history</em>, making it accessible to everyone through interactive maps.»</blockquote>
+      <p style="font-size:15px;color:rgba(255,255,255,.48);line-height:1.8;max-width:580px;margin:0 auto;">Working on themes like the partisan struggle and the colonial past through digital maps helped me understand how <strong style="color:rgba(255,255,255,.75);">urban geography</strong> is deeply linked to historical events. Street names are not just labels — they are small monuments.</p>
+    </div>
+  </div>
+</div>
+
+<!-- S6 WEEK 2 ACTIVITIES -->
+<div class="slide" id="s6" style="display:grid;grid-template-columns:300px 1fr;">
+  <div style="position:relative;overflow:hidden;">
+    <img src="img/biblio.jpg" class="abs cover" style="opacity:.35;filter:saturate(.2);">
+    <div class="abs" style="background:linear-gradient(to top,var(--ink) 30%,rgba(14,14,18,.82) 100%);"></div>
+    <div class="abs" style="top:-10px;left:10px;font-family:'Cormorant Garamond',serif;font-size:160px;font-weight:700;color:rgba(255,255,255,.03);line-height:1;pointer-events:none;">2</div>
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:44px 38px;z-index:2;">
+      <span class="pill-d" style="margin-bottom:16px;display:inline-flex;">Week 2</span>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:32px;color:#fff;line-height:1.1;margin-bottom:8px;">Mapping &amp;<br>Conference</h2>
+      <div style="font-size:12px;color:rgba(255,255,255,.3);margin-bottom:16px;">📅 9 – 14 February 2026</div>
+      <div style="background:rgba(181,146,76,.12);border-left:3px solid var(--gold);padding:12px 14px;border-radius:0 10px 10px 0;font-size:13px;color:rgba(255,255,255,.65);line-height:1.65;font-style:italic;">«The conference helped me put the names I was entering into context.»</div>
+    </div>
+  </div>
+  <div style="padding:50px 56px;display:flex;flex-direction:column;justify-content:center;background:#fff;">
+    <div class="lbl" style="margin-bottom:22px;">— Activities</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;">
+      <div style="background:var(--warm);border-radius:14px;padding:18px;border:1px solid var(--sand);" class="a1">
+        <div style="font-size:24px;margin-bottom:10px;">📈</div>
+        <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:5px;">Progress at SIT</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6;">Presentation of project progress. Technical training on geographic tracing of streets in ArcGIS — requires careful matching of historical names to current cartography.</div>
+      </div>
+      <div style="background:var(--warm);border-radius:14px;padding:18px;border:1px solid var(--sand);" class="a2">
+        <div style="font-size:24px;margin-bottom:10px;">🎖️</div>
+        <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:5px;">Anti-fascist Memories</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6;">Data entry for the "Anti-fascist Memories" category. Implementation of the "Credits" section of the project on the StoryMap.</div>
+      </div>
+      <div style="background:rgba(192,57,43,.06);border-radius:14px;padding:18px;border:1px solid rgba(192,57,43,.15);" class="a3">
+        <div style="font-size:24px;margin-bottom:10px;">🎤</div>
+        <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:5px;">Conference – World Wars</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6;">Lecture on the World Wars with Year 5 classes, held by historian Enrico Miletto. I then created and edited a summary video for the regional competition.</div>
+      </div>
+      <div style="background:rgba(192,57,43,.05);border-radius:14px;padding:18px;border:1px solid rgba(192,57,43,.14);" class="a4">
+        <div style="font-size:24px;margin-bottom:10px;">⚠️</div>
+        <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:5px;">Technical challenges</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6;">Precise tracing of road segments requires great attention to match historical onomastics with current digital cartography.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <span class="chip">ArcGIS / StoryMap</span><span class="chip">Video editing</span><span class="chip">Rimini street directory</span><span class="chip">Treccani</span>
+    </div>
+  </div>
+</div>
+
+<!-- S7 MILETTO CONFERENCE -->
+<div class="slide" id="s7" style="display:grid;grid-template-columns:1fr 1fr;">
+  <div style="padding:70px 60px;display:flex;flex-direction:column;justify-content:center;background:var(--warm);">
+    <div class="lbl a1">— Special Event · Week 2</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:50px;color:var(--ink);line-height:1.05;margin-bottom:18px;" class="a2">The Miletto<br>Conference</h2>
+    <p style="font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:28px;max-width:420px;" class="a3">A special lecture open to Year 5 classes by historian Enrico Miletto: an in-depth discussion on the effects and consequences of <strong style="color:var(--text);">World War II</strong> on the urban and social fabric of Rimini. I was fortunate to participate as the only lower-year student.</p>
+    <div style="display:flex;flex-direction:column;gap:12px;" class="a4">
+      <div style="display:flex;align-items:flex-start;gap:12px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--rose);margin-top:7px;flex-shrink:0;"></div><div style="font-size:14px;color:var(--text);">Speaker: <strong>Enrico Miletto</strong>, contemporary history expert</div></div>
+      <div style="display:flex;align-items:flex-start;gap:12px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--rose);margin-top:7px;flex-shrink:0;"></div><div style="font-size:14px;color:var(--text);">Extraordinary participation alongside Year 5 classes</div></div>
+      <div style="display:flex;align-items:flex-start;gap:12px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--rose);margin-top:7px;flex-shrink:0;"></div><div style="font-size:14px;color:var(--text);">I produced and edited the summary video for the competition</div></div>
+      <div style="margin-top:10px;"><span class="pill-l">Contribution to «Quante storie nella Storia» competition</span></div>
+    </div>
+  </div>
+  <div style="position:relative;overflow:hidden;">
+    <img src="img/centrostorico.jpg" class="cover" style="opacity:.9;">
+    <div class="abs" style="background:linear-gradient(to right,rgba(249,245,240,.1),rgba(14,14,18,.6));"></div>
+    <div style="position:absolute;bottom:24px;left:24px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:14px;padding:16px 20px;max-width:250px;">
+      <div style="font-size:12px;font-weight:700;color:var(--ink);margin-bottom:5px;">🗺️ City Plan — Rimini</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.55;">The historic centre we worked on: every street tells the story of real people who shaped this city.</div>
+    </div>
+  </div>
+</div>
+
+<!-- S8 WEEK 2 REFLECTION -->
+<div class="slide" id="s8" style="position:relative;overflow:hidden;background:var(--ink);">
+  <img src="img/biblio.jpg" class="abs cover" style="opacity:.18;filter:saturate(.15);">
+  <div class="abs" style="background:linear-gradient(135deg,rgba(28,28,46,.97) 40%,rgba(44,14,14,.92) 100%);"></div>
+  <div class="abs center">
+    <div style="max-width:760px;text-align:center;padding:60px 40px;">
+      <div class="lbl" style="justify-content:center;margin-bottom:22px;">— Personal Reflection · Week 2</div>
+      <div style="display:inline-block;background:rgba(181,146,76,.15);border:1px solid rgba(181,146,76,.3);border-radius:12px;padding:8px 18px;font-size:13px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:28px;">Keyword: CONNECTION</div>
+      <blockquote style="font-family:'Cormorant Garamond',serif;font-size:clamp(22px,2.6vw,34px);color:#fff;line-height:1.5;font-style:italic;margin-bottom:36px;">«I found the conference <em style="color:var(--gold);">extremely engaging</em>. I particularly enjoyed expressing my <em style="color:var(--gold);">creativity by making the video</em>, making this internship not just about archiving but also about active communication.»</blockquote>
+      <p style="font-size:15px;color:rgba(255,255,255,.45);line-height:1.8;max-width:560px;margin:0 auto;">Before the conference, I was entering names into a database. Afterwards, I was entering <em style="color:rgba(255,255,255,.7);">people</em>. Every name became connected to real events, real suffering, and real courage.</p>
+    </div>
+  </div>
+</div>
+
+<!-- S9 WEEK 3 ACTIVITIES -->
+<div class="slide" id="s9" style="display:grid;grid-template-columns:300px 1fr;">
+  <div style="position:relative;overflow:hidden;background:var(--rose);">
+    <img src="img/categoria.jpg" class="abs cover" style="opacity:.1;filter:saturate(0);">
+    <div class="abs" style="background:linear-gradient(to top,rgba(192,57,43,.99) 35%,rgba(139,26,26,.88) 100%);"></div>
+    <div class="abs" style="top:-10px;left:10px;font-family:'Cormorant Garamond',serif;font-size:160px;font-weight:700;color:rgba(0,0,0,.06);line-height:1;pointer-events:none;">3</div>
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:44px 38px;z-index:2;">
+      <span style="display:inline-flex;padding:6px 16px;border-radius:50px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.18);color:#fff;margin-bottom:16px;">Week 3</span>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:32px;color:#fff;line-height:1.1;margin-bottom:8px;">Revision &amp;<br>Statistics</h2>
+      <div style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:16px;">📅 16 – 21 February 2026</div>
+      <div style="background:rgba(255,255,255,.15);border-left:3px solid rgba(255,255,255,.6);padding:12px 14px;border-radius:0 10px 10px 0;font-size:13px;color:rgba(255,255,255,.85);line-height:1.65;font-style:italic;">«A database is only useful if the data is correct and well-organised.»</div>
+    </div>
+  </div>
+  <div style="padding:50px 56px;display:flex;flex-direction:column;justify-content:center;background:#fff;">
+    <div class="lbl" style="margin-bottom:22px;">— Activities</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;">
+      <div style="background:var(--warm);border-radius:14px;padding:18px;border:1px solid var(--sand);" class="a1">
+        <div style="font-size:24px;margin-bottom:10px;">🔧</div>
+        <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:5px;">Profile cards</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6;">Meeting at SIT for technical implementation of profile cards for each street name. Study of technical limitations regarding attachments.</div>
+      </div>
+      <div style="background:var(--warm);border-radius:14px;padding:18px;border:1px solid var(--sand);" class="a2">
+        <div style="font-size:24px;margin-bottom:10px;">✅</div>
+        <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:5px;">Full data review</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6;">Complete revision of all entered data to correct errors. Completion of the Sources and Bibliography page for the StoryMap.</div>
+      </div>
+      <div style="background:rgba(52,168,83,.07);border-radius:14px;padding:18px;border:1px solid rgba(52,168,83,.2);" class="a3">
+        <div style="font-size:24px;margin-bottom:10px;">📊</div>
+        <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:5px;">Statistics &amp; Charts</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6;">Used Google Sheets to filter the street list and create the charts for the "Statistics &amp; Charts" section of the StoryMap.</div>
+      </div>
+      <div style="background:var(--warm);border-radius:14px;padding:18px;border:1px solid var(--sand);" class="a4">
+        <div style="font-size:24px;margin-bottom:10px;">📌</div>
+        <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:5px;">Workaround solution</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6;">Unable to automatically link all profile cards: manual revision strategy adopted as an alternative — a lesson in professional flexibility.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <span class="chip">Google Sheets</span><span class="chip">ArcGIS</span><span class="chip">Rimini street directory</span><span class="chip">Bibliographic sources</span>
+    </div>
+  </div>
+</div>
+
+<!-- S10 WEEK 3 REFLECTION + CHART -->
+<div class="slide" id="s10" style="display:grid;grid-template-columns:1fr 1fr;">
+  <div style="position:relative;overflow:hidden;">
+    <img src="img/centrostorico.jpg" class="abs cover" style="opacity:.18;filter:saturate(.22);">
+    <div class="abs" style="background:linear-gradient(135deg,rgba(14,14,18,.97) 38%,rgba(28,28,46,.92) 100%);"></div>
+    <div style="position:relative;z-index:2;height:100%;display:flex;align-items:center;padding:60px 52px;">
+      <div>
+        <div class="lbl" style="margin-bottom:20px;">— Reflection · Week 3</div>
+        <div style="display:inline-block;background:rgba(181,146,76,.15);border:1px solid rgba(181,146,76,.3);border-radius:12px;padding:7px 16px;font-size:12px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:22px;">Keyword: PRECISION</div>
+        <blockquote style="font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.2vw,30px);color:#fff;line-height:1.5;font-style:italic;margin-bottom:26px;">«This final phase taught me the importance of <em style="color:var(--gold);">precision</em>: a database is only useful if the data is correct and well-organised.»</blockquote>
+        <p style="font-size:14px;color:rgba(255,255,255,.45);line-height:1.75;max-width:370px;">When working with historical data, precision is not just about avoiding mistakes — it's about <em style="color:rgba(255,255,255,.7);">respecting the people</em> whose stories you are telling. Creating the charts helped me see the impact of history on the city at a glance.</p>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--warm);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 44px;gap:20px;">
+    <div style="text-align:center;">
+      <div class="lbl" style="justify-content:center;margin-bottom:8px;">— Data Results</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--ink);font-weight:600;line-height:1.2;">Rimini's street names<br>by category</div>
+    </div>
+    <img src="img/categoria.jpg" style="width:100%;max-width:320px;height:auto;border-radius:14px;box-shadow:0 8px 28px rgba(14,14,18,.12);">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:320px;">
+      <div style="background:#fff;border-radius:10px;padding:9px 13px;display:flex;align-items:center;gap:9px;"><div style="width:11px;height:11px;border-radius:50%;background:#4c72b0;flex-shrink:0;"></div><div style="font-size:12px;color:var(--text);"><strong>Personalities</strong><br>53.7%</div></div>
+      <div style="background:#fff;border-radius:10px;padding:9px 13px;display:flex;align-items:center;gap:9px;"><div style="width:11px;height:11px;border-radius:50%;background:#9e9e9e;flex-shrink:0;"></div><div style="font-size:12px;color:var(--text);"><strong>Geography</strong><br>25.1%</div></div>
+      <div style="background:#fff;border-radius:10px;padding:9px 13px;display:flex;align-items:center;gap:9px;"><div style="width:11px;height:11px;border-radius:50%;background:#5ba0cf;flex-shrink:0;"></div><div style="font-size:12px;color:var(--text);"><strong>Local toponym</strong><br>9.6%</div></div>
+      <div style="background:#fff;border-radius:10px;padding:9px 13px;display:flex;align-items:center;gap:9px;"><div style="width:11px;height:11px;border-radius:50%;background:#77b87a;flex-shrink:0;"></div><div style="font-size:12px;color:var(--text);"><strong>Science</strong><br>5.5%</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S11 HISTORIC CENTRE MAP -->
+<div class="slide" id="s11" style="position:relative;overflow:hidden;background:var(--ink);">
+  <img src="img/centrostorico.jpg" class="abs cover" style="opacity:.88;">
+  <div class="abs" style="background:linear-gradient(to right,rgba(14,14,18,.94) 0%,rgba(14,14,18,.28) 48%,transparent 72%);"></div>
+  <div class="abs" style="display:flex;align-items:center;padding:80px 72px;">
+    <div style="max-width:400px;position:relative;z-index:2;">
+      <div class="lbl" style="margin-bottom:16px;">— The Territory</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:52px;color:#fff;line-height:1.0;margin-bottom:20px;">Rimini's<br>Historic<br>Centre</h2>
+      <p style="font-size:15px;color:rgba(255,255,255,.55);line-height:1.8;margin-bottom:28px;">The General Urban Plan of Rimini highlights the historic centre we worked on. Every street has a story: our StoryMap tells it — making history accessible to everyone, not just experts.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="background:rgba(255,255,255,.07);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:12px;"><div style="width:12px;height:12px;border-radius:3px;background:#e63946;flex-shrink:0;"></div><div style="font-size:13px;color:rgba(255,255,255,.7);">Destroyed / damaged buildings</div></div>
+        <div style="background:rgba(255,255,255,.07);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:12px;"><div style="width:12px;height:12px;border-radius:3px;background:#2a9d8f;flex-shrink:0;"></div><div style="font-size:13px;color:rgba(255,255,255,.7);">Public and private green areas</div></div>
+        <div style="background:rgba(255,255,255,.07);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:12px;"><div style="width:12px;height:12px;border-radius:3px;background:#e9c46a;flex-shrink:0;"></div><div style="font-size:13px;color:rgba(255,255,255,.7);">Demolitions and reconstructions</div></div>
+        <div style="background:rgba(255,255,255,.07);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:12px;"><div style="width:12px;height:12px;border-radius:3px;background:#c0392b;flex-shrink:0;"></div><div style="font-size:13px;color:rgba(255,255,255,.7);">National monuments</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S12 FINAL REFLECTION + EVALUATION -->
+<div class="slide" id="s12" style="display:grid;grid-template-columns:1fr 1fr;">
+  <div style="padding:60px 54px;display:flex;flex-direction:column;justify-content:center;background:var(--warm);">
+    <div class="lbl a1">— Final Reflection</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:46px;color:var(--ink);line-height:1.04;margin-bottom:26px;">What I<br>Learned</h2>
+    <div style="display:flex;flex-direction:column;gap:13px;">
+      <div style="background:#fff;border-radius:14px;padding:15px 18px;display:flex;align-items:flex-start;gap:13px;" class="a1">
+        <div style="width:38px;height:38px;border-radius:9px;background:rgba(52,168,83,.12);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;">✅</div>
+        <div><div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:3px;">Technology serving history</div><div style="font-size:12px;color:var(--muted);line-height:1.6;">GIS and StoryMaps make historical heritage accessible to everyone, not just academics.</div></div>
+      </div>
+      <div style="background:#fff;border-radius:14px;padding:15px 18px;display:flex;align-items:flex-start;gap:13px;" class="a2">
+        <div style="width:38px;height:38px;border-radius:9px;background:rgba(52,168,83,.12);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;">✅</div>
+        <div><div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:3px;">Historical method &amp; sources</div><div style="font-size:12px;color:var(--muted);line-height:1.6;">Greater awareness of critical thinking and source evaluation in historical research.</div></div>
+      </div>
+      <div style="background:#fff;border-radius:14px;padding:15px 18px;display:flex;align-items:flex-start;gap:13px;" class="a3">
+        <div style="width:38px;height:38px;border-radius:9px;background:rgba(52,168,83,.12);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;">✅</div>
+        <div><div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:3px;">Creativity &amp; communication</div><div style="font-size:12px;color:var(--muted);line-height:1.6;">The conference video let me express creativity within a serious professional project.</div></div>
+      </div>
+      <div style="background:#fff;border-radius:14px;padding:15px 18px;display:flex;align-items:flex-start;gap:13px;" class="a4">
+        <div style="width:38px;height:38px;border-radius:9px;background:rgba(52,168,83,.12);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;">✅</div>
+        <div><div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:3px;">Precision in data management</div><div style="font-size:12px;color:var(--muted);line-height:1.6;">A database is only useful if the data is correct, complete and well-structured.</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:60px 48px;display:flex;flex-direction:column;justify-content:center;background:var(--sand);">
+    <div class="lbl" style="margin-bottom:18px;">— Challenges &amp; Evaluation</div>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px;">
+      <div style="background:#fff;border-radius:14px;padding:15px 18px;display:flex;align-items:flex-start;gap:12px;" class="a1">
+        <div style="width:35px;height:35px;border-radius:9px;background:rgba(192,57,43,.1);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">⚙️</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;">Technical difficulties with automatic attachment linking: manual strategy adopted as a workaround solution.</div>
+      </div>
+      <div style="background:#fff;border-radius:14px;padding:15px 18px;display:flex;align-items:flex-start;gap:12px;" class="a2">
+        <div style="width:35px;height:35px;border-radius:9px;background:rgba(192,57,43,.1);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">🔍</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;">Finding photographic material for lesser-documented historical figures (e.g. Silvio Cenci).</div>
+      </div>
+    </div>
+    <!-- EVALUATION BOX: company tutor + school tutor + experience -->
+    <div style="background:var(--rose);border-radius:18px;padding:22px 24px;" class="a3">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:14px;">Final Evaluation</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px;">
+        <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:14px 8px;text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:30px;color:#fff;font-weight:700;line-height:1;">4/4</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.65);margin-top:4px;line-height:1.3;">Company<br>Tutor</div>
+        </div>
+        <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:14px 8px;text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:30px;color:#fff;font-weight:700;line-height:1;">4/4</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.65);margin-top:4px;line-height:1.3;">School<br>Tutor</div>
+        </div>
+        <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:14px 8px;text-align:center;">
+          <div style="font-size:22px;line-height:1.2;margin-bottom:2px;">⭐⭐</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.65);margin-top:4px;line-height:1.3;">Experience<br>Rating</div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:11px 14px;text-align:center;">
+        <div style="font-size:13px;color:rgba(255,255,255,.9);font-weight:600;">🏆 Excellent · Constructive · Highly engaging</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S13 THANK YOU -->
+<div class="slide" id="s13" style="background:var(--ink);position:relative;overflow:hidden;">
+  <img src="img/centrostorico.jpg" class="abs cover" style="opacity:.08;filter:saturate(0);">
+  <div class="abs" style="background:radial-gradient(ellipse at center,rgba(192,57,43,.12) 0%,rgba(14,14,18,.97) 65%);"></div>
+  <div class="abs center" style="pointer-events:none;">
+    <div style="position:relative;width:0;height:0;">
+      <div style="position:absolute;width:300px;height:300px;border-radius:50%;border:1px solid rgba(181,146,76,.06);transform:translate(-50%,-50%);"></div>
+      <div style="position:absolute;width:560px;height:560px;border-radius:50%;border:1px solid rgba(181,146,76,.04);transform:translate(-50%,-50%);"></div>
+      <div style="position:absolute;width:820px;height:820px;border-radius:50%;border:1px solid rgba(181,146,76,.02);transform:translate(-50%,-50%);"></div>
+    </div>
+  </div>
+  <div class="abs center">
+    <div style="text-align:center;padding:60px 40px;position:relative;z-index:2;">
+      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(181,146,76,.12);border:1px solid rgba(181,146,76,.25);color:var(--gold);padding:7px 18px;border-radius:50px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:30px;">✦ End of presentation</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(70px,10vw,116px);font-weight:700;color:#fff;line-height:.88;letter-spacing:-.03em;margin-bottom:18px;">Thank<span style="color:var(--gold);"> you</span></h2>
+      <p style="font-size:16px;color:rgba(255,255,255,.38);letter-spacing:.05em;margin-bottom:20px;">I am happy to answer any questions.</p>
+      <p style="font-size:14px;color:rgba(255,255,255,.5);line-height:1.8;max-width:500px;margin:0 auto 40px;">Special thanks to <strong style="color:rgba(255,255,255,.75);">Alberto Gagliardo, Gianluca Calbucci, Alberto Vanni Lazzari</strong> and all the staff at ISREC, Gambalunga Library and SIT.</p>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:24px;color:rgba(255,255,255,.82);margin-bottom:6px;">Dieng Penda — Class 4° G</p>
+      <p style="font-size:14px;color:rgba(255,255,255,.3);letter-spacing:.06em;margin-bottom:30px;">ITTS «Belluzzi – Da Vinci» · Rimini · A.Y. 2025/2026</p>
+      <div style="display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:12px 24px;border-radius:50px;font-size:14px;color:rgba(255,255,255,.38);">
+        Work-Based Learning at <strong style="color:var(--gold);">ISREC · SIT · Biblioteca Gambalunga</strong> · Feb 2026
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<button class="nav-btn left" onclick="go(-1)" title="Previous">&#9664;</button>
+<button class="nav-btn right" onclick="go(1)" title="Next">&#9654;</button>
+<div class="slide-counter" id="counter">1 / 13</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const counter = document.getElementById('counter');
+let cur = 0;
+function goTo(n){
+  slides[cur].classList.remove('active');
+  cur=(n+slides.length)%slides.length;
+  slides[cur].classList.add('active');
+  counter.textContent=(cur+1)+' / '+slides.length;
+}
+function go(d){goTo(cur+d);}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')go(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')go(-1);
+});
+let tx=0;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;});
+document.addEventListener('touchend',e=>{const dx=tx-e.changedTouches[0].clientX;if(Math.abs(dx)>50)go(dx>0?1:-1);});
+</script>
+</body>
+</html>
